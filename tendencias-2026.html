@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tendências 2026 — IA, Agentes e Negócios</title>
+  <meta name="description" content="Tendências 2026 para empreendedores: IA, agentes e vantagem competitiva. Dashboard e tópicos com mini-gráficos e detalhamento." />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Animações (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --border: #e7e9ee;
+      --text: #0b1220;
+      --muted: #53657d;
+      --accent: #0b5fff;
+      --accent2:#00a389;
+      --warn:#ffb020;
+      --danger:#ff3b30;
+      --shadow: 0 8px 24px rgba(15, 23, 42, .08);
+      --radius: 16px;
+
+      --bg2: #f6f8ff;
+      --panel2: #fbfcff;
+      --ring: rgba(11,95,255,.18);
+      --shadow2: 0 12px 38px rgba(15, 23, 42, .10);
+    }
+    html[data-theme="dark"]{
+      --bg: #060a12;
+      --bg2: #0b1220;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --border: rgba(255,255,255,.10);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --accent: #6aa6ff;
+      --accent2:#3fe1c7;
+      --ring: rgba(106,166,255,.26);
+      --shadow: 0 16px 50px rgba(0, 0, 0, .40);
+      --shadow2: 0 22px 70px rgba(0, 0, 0, .55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.35;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:-40vmax;
+      background:
+        radial-gradient(closest-side, rgba(11,95,255,.16), rgba(11,95,255,0) 60%),
+        radial-gradient(closest-side, rgba(0,163,137,.14), rgba(0,163,137,0) 55%),
+        radial-gradient(closest-side, rgba(255,176,32,.10), rgba(255,176,32,0) 45%);
+      filter: blur(22px);
+      z-index:-1;
+      animation: floatBg 18s ease-in-out infinite alternate;
+      transform: translate3d(0,0,0);
+      pointer-events:none;
+    }
+    @keyframes floatBg{
+      0%{ transform: translate3d(-2%, -1%, 0) rotate(-2deg); }
+      100%{ transform: translate3d(2%, 1%, 0) rotate(2deg); }
+    }
+    .wrap{max-width: 1120px; margin: 0 auto; padding: 24px;}
+    .hero{
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 18px 22px;
+      background:
+        linear-gradient(180deg, rgba(11,95,255,.10), rgba(11,95,255,0)),
+        linear-gradient(180deg, rgba(0,163,137,.08), rgba(0,163,137,0));
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      width: 560px;
+      height: 560px;
+      right: -260px;
+      top: -280px;
+      background: radial-gradient(circle at 30% 30%, rgba(11,95,255,.22), rgba(11,95,255,0) 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 900px){
+      .heroGrid{ grid-template-columns: 1fr; }
+    }
+    .hero h1{
+      margin:0 0 8px 0;
+      font-size: clamp(26px, 3.2vw, 44px);
+      letter-spacing: -0.02em;
+    }
+    .hero p{margin:0 0 14px 0; color: var(--muted); font-size: 16px;}
+    .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .badge{
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--panel2);
+      backdrop-filter: blur(10px);
+    }
+    .badge strong{ color: var(--text); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      box-shadow: var(--shadow2);
+      border-color: rgba(11,95,255,.25);
+      background: color-mix(in oklab, var(--panel) 88%, rgba(11,95,255,.06));
+    }
+    .card h2{margin:0 0 8px 0; font-size: 18px; letter-spacing:-.01em;}
+    .card p{margin:0; color: var(--muted); font-size: 13px;}
+
+    .dash-card{grid-column: span 4;}
+    @media (max-width: 960px){
+      .dash-card{grid-column: span 6;}
+    }
+    @media (max-width: 640px){
+      .dash-card{grid-column: span 12;}
+      .wrap{padding: 16px;}
+    }
+
+    .kpi{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+      margin-bottom: 10px;
+    }
+    .kpi .value{
+      font-size: 34px;
+      font-weight: 750;
+      letter-spacing:-.02em;
+    }
+    .kpi .label{
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 60%;
+    }
+
+    .meter{
+      height: 10px;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--bg2) 70%, rgba(11,95,255,.10));
+      border: 1px solid color-mix(in oklab, var(--border) 70%, rgba(11,95,255,.25));
+      overflow:hidden;
+    }
+    .meter > span{
+      display:block;
+      height:100%;
+      width: calc(var(--p, 0) * 1%);
+      background: linear-gradient(90deg, rgba(11,95,255,.95), rgba(0,163,137,.95));
+      transform-origin: left center;
+      animation: grow .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes grow{
+      from{ transform: scaleX(.2); filter: saturate(1.2); }
+      to{ transform: scaleX(1); filter: saturate(1); }
+    }
+
+    .bars{
+      display:flex; flex-direction:column; gap:10px;
+      margin-top: 10px;
+    }
+    .barRow{
+      display:grid;
+      grid-template-columns: 120px 1fr 64px;
+      gap:10px;
+      align-items:center;
+    }
+    @media (max-width: 520px){
+      .barRow{grid-template-columns: 86px 1fr 56px;}
+    }
+    .barRow .name{
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .barRow .num{
+      font-size: 12px;
+      color: var(--muted);
+      text-align:right;
+      white-space: nowrap;
+    }
+
+    .donutWrap{display:flex; gap:14px; align-items:center; margin-top:10px;}
+    .donut{
+      width: 86px; height: 86px;
+      border-radius: 999px;
+      background:
+        conic-gradient(
+          rgba(11,95,255,.95) calc(var(--p, 0) * 1%),
+          color-mix(in oklab, var(--bg2) 80%, rgba(11,95,255,.08)) 0
+        );
+      position:relative;
+      border: 1px solid color-mix(in oklab, var(--border) 70%, rgba(11,95,255,.25));
+      flex: 0 0 auto;
+    }
+    .donut:after{
+      content:"";
+      position:absolute; inset: 12px;
+      border-radius:999px;
+      background: color-mix(in oklab, var(--panel2) 85%, rgba(11,95,255,.06));
+      border:1px solid var(--border);
+    }
+    .donutLabel{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .src{ display:none !important; }
+
+    .sectionTitle{
+      margin: 26px 0 10px 0;
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing:.06em;
+      text-transform: uppercase;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .tools{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+    .search{
+      flex: 1 1 320px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      border:1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 12px;
+      background: var(--panel2);
+      box-shadow: var(--shadow);
+      transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .search:focus-within{
+      border-color: rgba(11,95,255,.35);
+      box-shadow: 0 0 0 6px var(--ring), var(--shadow2);
+      transform: translateY(-1px);
+    }
+    .search input{
+      border:0;
+      outline:0;
+      width:100%;
+      font-size: 14px;
+      background: transparent;
+      color: var(--text);
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: var(--panel2);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 13px;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: var(--shadow2);
+      border-color: rgba(11,95,255,.28);
+      color: var(--text);
+    }
+    .btnPrimary{
+      border-color: rgba(11,95,255,.35);
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(11,95,255,.14), rgba(11,95,255,.06));
+    }
+
+    .toc{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+    .toc .cols{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 860px){ .toc .cols{grid-template-columns: 1fr;} }
+    .toc a{
+      color: var(--accent);
+      text-decoration:none;
+      font-size: 13px;
+    }
+    .toc a:hover{ text-decoration: underline; }
+
+    details.topic{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    details.topic:hover{
+      transform: translateY(-1px);
+      box-shadow: var(--shadow2);
+      border-color: rgba(11,95,255,.22);
+    }
+    details.topic + details.topic{ margin-top: 12px; }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker{display:none}
+    .sumLeft{display:flex; align-items:center; gap:10px; min-width:0;}
+    .num{
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(11,95,255,.10);
+      color: var(--accent);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .tTitle{
+      font-weight: 760;
+      letter-spacing:-.01em;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .cat{
+      font-size: 11px;
+      color: var(--muted);
+      border:1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background:#fff;
+      flex: 0 0 auto;
+    }
+    .topicBody{
+      padding: 0 14px 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    details.topic[open] .topicBody{
+      animation: drop .22s ease both;
+    }
+    @keyframes drop{
+      from{ opacity: 0; transform: translateY(-6px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+    .topicBody .miniGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px){
+      .topicBody .miniGrid{grid-template-columns: 1fr;}
+    }
+    .box{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: color-mix(in oklab, var(--panel2) 90%, rgba(11,95,255,.04));
+    }
+    .box h3{margin:0 0 8px 0; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing:.06em;}
+    .box .lead{margin:0 0 10px 0; font-size: 14px; color: var(--text); font-weight: 650;}
+    ul.clean{
+      margin:0; padding-left: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    ul.clean li{margin: 6px 0;}
+    .small{font-size: 12px; color: var(--muted); margin-top: 8px;}
+    footer{
+      margin-top: 26px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    code.inline{
+      background:#f6f8ff;
+      border:1px solid #e6e8ff;
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    html[data-theme="dark"] code.inline{
+      background: rgba(106,166,255,.10);
+      border-color: rgba(106,166,255,.20);
+      color: var(--text);
+    }
+
+    .heroArt{
+      border: 1px solid color-mix(in oklab, var(--border) 70%, rgba(11,95,255,.25));
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(11,95,255,.14), rgba(11,95,255,0) 55%),
+        radial-gradient(circle at 80% 30%, rgba(0,163,137,.12), rgba(0,163,137,0) 60%),
+        color-mix(in oklab, var(--panel2) 90%, rgba(11,95,255,.03));
+      box-shadow: var(--shadow);
+      padding: 12px;
+      position:relative;
+      overflow:hidden;
+      min-height: 160px;
+    }
+    .heroArt svg{ width: 100%; height: auto; display:block; }
+
+    .pillRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px; }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      color: var(--text);
+      border: 1px solid rgba(11,95,255,.28);
+      background: linear-gradient(180deg, rgba(11,95,255,.16), rgba(11,95,255,.06));
+      padding: 10px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .pill:hover{ transform: translateY(-1px); box-shadow: var(--shadow2); }
+    .pill.secondary{
+      border-color: color-mix(in oklab, var(--border) 70%, rgba(0,163,137,.25));
+      background: linear-gradient(180deg, rgba(0,163,137,.14), rgba(0,163,137,.06));
+    }
+
+    .scrollTop{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    .scrollTop.show{
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .scrollTop .btn{ border-radius: 16px; }
+
+    /* (removido) tabs/figuras baseadas em PDFs — o site agora mostra apenas explicação + dados */
+
+    @media (prefers-reduced-motion: reduce){
+      *, *::before, *::after{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="heroGrid">
+        <div>
+          <h1 class="animate__animated animate__fadeInUp">Tendências 2026 para Empreendedores: IA, Agentes e Vantagem Competitiva</h1>
+      <p data-aos="fade-up" data-aos-delay="80">
+        Página de tópicos (negócio + técnica) com dados e mini‑gráficos.
+        O foco é explicar os padrões, tensões e impactos observados na adoção de IA e agentes em cenários reais.
+      </p>
+          <div class="badges" data-aos="fade-up" data-aos-delay="130">
+            <span class="badge">⚡ <strong>2025 → 2026</strong>: “chat” virou execução</span>
+            <span class="badge">🛡️ <strong>Moat</strong> = workflow + confiança + resiliência</span>
+            <span class="badge">⏱️ <strong>Métrica-mestre</strong>: latência de decisão</span>
+          </div>
+
+          <div class="pillRow" data-aos="fade-up" data-aos-delay="170">
+            <a class="pill" href="#dashboard">📊 Ver dados</a>
+            <a class="pill secondary" href="#topics">🧠 Ir para tópicos</a>
+          </div>
+        </div>
+
+        <div class="heroArt" aria-hidden="true" data-aos="zoom-in" data-aos-delay="120">
+          <!-- Ilustração leve (SVG) para não depender de arquivos externos -->
+          <svg viewBox="0 0 520 240" role="img">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="rgba(11,95,255,.95)"/>
+                <stop offset="1" stop-color="rgba(0,163,137,.95)"/>
+              </linearGradient>
+              <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="18"/>
+              </filter>
+            </defs>
+            <circle cx="120" cy="90" r="72" fill="rgba(11,95,255,.20)" filter="url(#blur)"></circle>
+            <circle cx="360" cy="120" r="86" fill="rgba(0,163,137,.16)" filter="url(#blur)"></circle>
+            <path d="M60 175 C 150 120, 220 210, 320 160 S 460 130, 500 165" fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"/>
+            <g fill="rgba(255,255,255,.9)">
+              <rect x="78" y="58" width="156" height="92" rx="16" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.20)"/>
+              <rect x="98" y="80" width="116" height="10" rx="999" fill="rgba(11,95,255,.45)"/>
+              <rect x="98" y="102" width="88" height="10" rx="999" fill="rgba(0,163,137,.38)"/>
+              <rect x="98" y="124" width="64" height="10" rx="999" fill="rgba(255,176,32,.32)"/>
+            </g>
+            <g>
+              <rect x="280" y="54" width="182" height="118" rx="18" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.18)"/>
+              <circle cx="308" cy="86" r="10" fill="rgba(11,95,255,.55)"/>
+              <circle cx="338" cy="86" r="10" fill="rgba(0,163,137,.45)"/>
+              <circle cx="368" cy="86" r="10" fill="rgba(255,176,32,.38)"/>
+              <path d="M304 136 L 344 118 L 384 130 L 438 104" fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="18" y="28" fill="rgba(255,255,255,.0)">.</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tools" data-aos="fade-up" data-aos-delay="200">
+        <div class="search" role="search" aria-label="Buscar tópicos">
+          <span style="color:var(--muted);font-size:14px;">🔎</span>
+          <input id="q" type="text" placeholder="Buscar tópico (ex.: agentes, soberania, RAG, confiança, tempo real…)" />
+        </div>
+        <button class="btn btnPrimary" id="themeToggle" title="Alternar tema">🌙 Tema</button>
+        <button class="btn" id="expandAll">📂 Abrir tudo</button>
+        <button class="btn" id="collapseAll">📁 Fechar tudo</button>
+      </div>
+    </header>
+
+    <div class="sectionTitle" data-aos="fade-up">📊 Dashboard rápido</div>
+    <section class="grid" id="dashboard"></section>
+
+    <div class="sectionTitle" data-aos="fade-up">🧠 Tópicos</div>
+    <main id="topics"></main>
+
+    <footer>
+      <div><strong>Nota:</strong> os gráficos são mini‑visualizações para leitura rápida. Os textos detalham o significado e as tensões por trás dos números, com foco em clareza (sem recomendações prescritivas).</div>
+    </footer>
+  </div>
+
+  <div class="scrollTop" id="scrollTop">
+    <button class="btn" title="Voltar ao topo">⬆️ Topo</button>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // ===============================
+    // Dados + Tópicos
+    // ===============================
+    // Mantido apenas para não quebrar campos "source" do dataset (não é exibido na UI).
+    const SOURCES = { ibm: "", mgi: "" };
+
+    // Helper para formatar número
+    const fmt = (n) => {
+      if (typeof n === "number" && !Number.isInteger(n)) return n.toFixed(1).replace(".", ",");
+      return String(n);
+    };
+
+    // “Stats” aceitos:
+    // 1) {type:"bar", value:90, unit:"%", label:"...", source:"..."}
+    // 2) {type:"bars", values:[{name:"2023",value:1.0},{name:"2025",value:7.0}], unit:"M", label:"...", source:"..."}
+    // 3) {type:"donut", value:57, unit:"%", label:"...", source:"..."}
+
+    const TOPICS = [
+      // ---------------------------
+      // Fundamentos 2025 → 2026
+      // ---------------------------
+      {
+        id: "t01",
+        category: "Fundamentos 2025→2026",
+        title: "Empresa por intenção (não por tarefa)",
+        why: "Quando execução vira commodity, vantagem vira: decidir + agir mais rápido.",
+        do: [
+          "Transforme objetivos em rotinas de decisão (gatilhos).",
+          "Defina onde agentes podem agir sozinhos (e onde não).",
+          "Audite: evidência, aprovação e exceção."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Agentes com ação independente", source:`${SOURCES.ibm} (Trend 1, p.10)`,
+            values:[{name:"2025", value:25},{name:"Fim 2026 (esperado)", value:70}] }
+        ]
+      },
+      {
+        id: "t02",
+        category: "Fundamentos 2025→2026",
+        title: "Tempo real virou requisito competitivo",
+        why: "2026 não premia ‘planejamento perfeito’. Premia resposta rápida em mercado volátil.",
+        do: [
+          "Construa ciclo Sinal → Decisão → Ação.",
+          "Automatize realocação de recursos (verba, estoque, equipe).",
+          "Substitua reuniões por thresholds e gatilhos."
+        ],
+        stats: [
+          { type:"bar", value:90, unit:"%", label:"Executivos: perdem vantagem se não operarem em tempo real", source:`${SOURCES.ibm} (Trend 1, p.8)` }
+        ]
+      },
+      {
+        id: "t03",
+        category: "Fundamentos 2025→2026",
+        title: "Incerteza como ativo (e não ameaça)",
+        why: "Volatilidade cria janelas. A empresa vencedora detecta e age antes da concorrência.",
+        do: [
+          "Crie ‘radar’ de sinais (preço, demanda, churn, mídia, supply).",
+          "Aplique simulação/modelagem para decisões de alto impacto.",
+          "Dê autonomia progressiva para agentes quando performance estiver comprovada."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Disrupção e oportunidade (executivos)", source:`${SOURCES.ibm} (Figura 3, p.9)`,
+            values:[{name:"Volatilidade cria oportunidades em 2026", value:74},{name:"Agentic AI ajuda a decidir mais rápido", value:84}] }
+        ]
+      },
+      {
+        id: "t04",
+        category: "Fundamentos 2025→2026",
+        title: "Workflow > tarefa (onde o ROI real vive)",
+        why: "Automatizar tarefas dá ganho local. Redesenhar workflow muda margem, escala e prazo.",
+        do: [
+          "Escolha 1 workflow de alto valor (vendas, suporte, financeiro, operação).",
+          "Redesenhe fim‑a‑fim (papéis, handoffs, dados, métricas).",
+          "Coloque agentes como ‘linha de produção’ com validação."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Gap de resultados na adoção de IA", source:`${SOURCES.mgi} (Cap. sobre reimaginar workflows, p.33)`,
+            values:[{name:"Empresas que investiram em IA", value:90},{name:"Com ganhos mensuráveis", value:39}] }
+        ]
+      },
+      {
+        id: "t05",
+        category: "Fundamentos 2025→2026",
+        title: "Métrica-mestre: latência de decisão",
+        why: "Quem reduz o tempo ‘sinal→ação’ ganha: conversão, caixa, SLA, margem e retenção.",
+        do: [
+          "Meça p50/p95 da latência de decisão por processo.",
+          "Conecte latência a custo (COGS) e receita (conversão/churn).",
+          "Transforme latência em OKR (por time e workflow)."
+        ],
+        stats: [
+          { type:"bar", value:95, unit:"%", label:"Executivos: precisam cada vez mais tomar decisões rápidas", source:`${SOURCES.ibm} (Key takeaways/intro, p.5)` }
+        ]
+      },
+      {
+        id: "t06",
+        category: "Fundamentos 2025→2026",
+        title: "Plano prático: 1 processo, 1 agente, 1 métrica (90 dias)",
+        why: "A execução vence a teoria: prova em produção, com governança e métricas.",
+        do: [
+          "Escolha 1 workflow com dor e medição fácil.",
+          "Implemente agente com supervisão e logs.",
+          "Escale com padrões (templates, políticas, evals)."
+        ],
+        stats: [
+          { type:"bar", value:40, unit:"%", label:"Iniciativas de agentic AI bem-sucedidas em 2025 (métrica objetiva)", source:`${SOURCES.ibm} (Trend 1, p.10)` }
+        ]
+      },
+
+      // ---------------------------
+      // Pessoas & Trabalho
+      // ---------------------------
+      {
+        id: "t07",
+        category: "Pessoas & Trabalho",
+        title: "Seu time vai pedir mais IA (não menos)",
+        why: "A adoção interna é inevitável — a pergunta é: com governança ou no caos (shadow AI)?",
+        do: [
+          "Crie política simples de uso (o que pode/não pode).",
+          "Treine por função (comercial, operação, finanças).",
+          "Crie papéis novos: AI Ops, curador de conhecimento, dono do workflow."
+        ],
+        stats: [
+          { type:"bar", value:48, unit:"%", label:"Funcionários confortáveis em ser geridos por um agente de IA", source:`${SOURCES.ibm} (Trend 2, p.13)` }
+        ]
+      },
+      {
+        id: "t08",
+        category: "Pessoas & Trabalho",
+        title: "AI fluency vira ‘skill base’ do mercado",
+        why: "Não é skill só de dev: é requisito de trabalho e gestão de time híbrido (humanos+agentes).",
+        do: [
+          "Defina o ‘mínimo viável’ de AI fluency por cargo.",
+          "Treine em casos reais do seu workflow (não em prompts genéricos).",
+          "Crie biblioteca interna de padrões e exemplos."
+        ],
+        stats: [
+          { type:"bars", unit:"M", label:"AI fluency (ocupações com exigência em vagas — EUA)", source:`${SOURCES.mgi} (Exhibit 7, p.25)`,
+            values:[{name:"2023", value:1.0},{name:"2025", value:7.0}] }
+        ]
+      },
+      {
+        id: "t09",
+        category: "Pessoas & Trabalho",
+        title: "Requalificação é vantagem competitiva (não RH)",
+        why: "Treino vira retenção, performance e capacidade de mudar workflow rápido.",
+        do: [
+          "Mapeie tarefas automatizáveis vs competências humanas (julgamento, relação, inovação).",
+          "Crie trilhas curtas e contínuas (semanal).",
+          "Faça ‘treino com entrega’: aprender já aplicando no processo."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Treino e mobilidade (trabalho)", source:`${SOURCES.ibm} (Trend 2, p.13)`,
+            values:[{name:"Mudariam de empresa por treino melhor", value:56},{name:"Aceitariam até reduzir salário", value:42}] }
+        ]
+      },
+      {
+        id: "t10",
+        category: "Pessoas & Trabalho",
+        title: "Gestão 2026: orquestrar + validar",
+        why: "O gestor sai de ‘supervisionar pessoas’ e passa a supervisionar sistemas híbridos.",
+        do: [
+          "Defina limites claros de autonomia (por ação, valor, risco).",
+          "Crie rotinas de revisão por amostragem (não por medo).",
+          "Treine liderança em leitura de trilha de auditoria."
+        ],
+        stats: [
+          { type:"bar", value:63, unit:"%", label:"Funcionários que trabalhariam em colaboração com um agente de IA", source:`${SOURCES.ibm} (Trend 2, p.13)` }
+        ]
+      },
+
+      // ---------------------------
+      // Confiança, Risco & Governança
+      // ---------------------------
+      {
+        id: "t11",
+        category: "Confiança & Governança",
+        title: "Confiança define o produto (não influencia — define)",
+        why: "Se o cliente não confiar, você não escala automação sem virar passivo.",
+        do: [
+          "Desenhe transparência desde o início (quando é IA, quando é humano).",
+          "Explique uso de dados de forma simples.",
+          "Dê controle real: opt‑in, remoção e portabilidade."
+        ],
+        stats: [
+          { type:"bar", value:95, unit:"%", label:"Executivos: confiança do consumidor em IA define o sucesso", source:`${SOURCES.ibm} (Trend 3, p.14)` }
+        ]
+      },
+      {
+        id: "t12",
+        category: "Confiança & Governança",
+        title: "Transparência vira ‘table stakes’",
+        why: "O risco não é errar. É surpreender o cliente com IA e dados sem aviso.",
+        do: [
+          "Rotule interações com IA (sem fricção).",
+          "Mostre ‘por que’ e ‘de onde veio’ nas decisões.",
+          "Crie trilha de auditoria para suporte e compliance."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"O que o consumidor exige", source:`${SOURCES.ibm} (Trend 3, p.15)`,
+            values:[{name:"Quer saber quando interage com IA", value:89},{name:"Confiaria menos se IA fosse ocultada", value:80}] }
+        ]
+      },
+      {
+        id: "t13",
+        category: "Confiança & Governança",
+        title: "Ocultar IA destrói marca (e receita)",
+        why: "A penalidade por ‘IA escondida’ é troca de marca e pressão de preço.",
+        do: [
+          "Política de transparência: simples e pública.",
+          "Auditoria: logs por decisão e por dado acessado.",
+          "Design de UX: consentimento e controle."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Reação do consumidor se IA for ocultada", source:`${SOURCES.ibm} (Trend 3, p.15)`,
+            values:[{name:"Trocariam de marca", value:67},{name:"Pagariam mais para trocar", value:50}] }
+        ]
+      },
+      {
+        id: "t14",
+        category: "Confiança & Governança",
+        title: "Segurança de agentes: ataque vira ação",
+        why: "Quando o agente usa ferramentas, o risco sai do texto e entra no sistema (CRM, e-mail, finanças).",
+        do: [
+          "Privilégio mínimo por ferramenta (ler ≠ escrever ≠ pagar).",
+          "Ambiente isolado para execução e aprovação para ações críticas.",
+          "Monitoramento de anomalia + kill switch."
+        ],
+        stats: [
+          { type:"bar", value:80, unit:"%", label:"Consumidores: confiam menos se IA for ocultada", source:`${SOURCES.ibm} (Trend 3, p.15)` }
+        ]
+      },
+
+      // ---------------------------
+      // Resiliência & Soberania
+      // ---------------------------
+      {
+        id: "t15",
+        category: "Resiliência & Soberania",
+        title: "Soberania de IA vira estratégia (não detalhe técnico)",
+        why: "Onde dados/modelos rodam afeta risco, compliance, continuidade e negociação com fornecedor.",
+        do: [
+          "Arquitetura portátil (multi‑fornecedor / multi‑ambiente).",
+          "Separar: dados / orquestração / modelos.",
+          "Plano de contingência (fallback) por criticidade."
+        ],
+        stats: [
+          { type:"bar", value:93, unit:"%", label:"Executivos: precisam considerar soberania de IA em 2026", source:`${SOURCES.ibm} (Key takeaways, p.3)` }
+        ]
+      },
+      {
+        id: "t16",
+        category: "Resiliência & Soberania",
+        title: "Execução híbrida: nuvem + local (quando faz sentido)",
+        why: "Latência, privacidade e continuidade podem exigir execução local (edge/on‑device).",
+        do: [
+          "Defina por caso: latência, sensibilidade, conectividade, risco.",
+          "Padronize telemetria e auditoria em todos os ambientes.",
+          "Teste fallback (modo degradado) periodicamente."
+        ],
+        stats: [
+          { type:"bar", value:93, unit:"%", label:"Soberania é fator estratégico em 2026", source:`${SOURCES.ibm} (Key takeaways, p.3)` }
+        ]
+      },
+
+      // ---------------------------
+      // Dados & Contexto
+      // ---------------------------
+      {
+        id: "t17",
+        category: "Dados & Contexto",
+        title: "O novo petróleo não é dado — é contexto confiável",
+        why: "IA sem contexto vira chute. IA com contexto vira decisão consistente.",
+        do: [
+          "Crie ‘memória da empresa’ (contratos, histórico, tickets, playbooks).",
+          "Controle versão e qualidade (fonte única por domínio).",
+          "Evidência: resposta citável e rastreável."
+        ],
+        stats: [
+          { type:"bar", value:89, unit:"%", label:"Consumidores: querem saber quando interagem com IA", source:`${SOURCES.ibm} (Trend 3, p.15)` }
+        ]
+      },
+      {
+        id: "t18",
+        category: "Dados & Contexto",
+        title: "RAG 2.0: engenharia de contexto (não só vector DB)",
+        why: "O diferencial está em buscar, ranquear, permisionar e citar corretamente.",
+        do: [
+          "Busca híbrida + reranking + chunks orientados à estrutura.",
+          "Permissões antes do retrieval (RBAC/ABAC).",
+          "Resposta sempre com fonte quando decisão importa."
+        ],
+        stats: [
+          { type:"bar", value:89, unit:"%", label:"Transparência ‘table stakes’ (consumidores)", source:`${SOURCES.ibm} (Trend 3, p.15)` }
+        ]
+      },
+      {
+        id: "t19",
+        category: "Dados & Contexto",
+        title: "Contexto com permissão (sem isso, você não escala B2B)",
+        why: "A mesma pergunta não pode ver o mesmo dado para pessoas diferentes.",
+        do: [
+          "Filtragem por permissão (cliente, contrato, time, cargo).",
+          "Logs de acesso e justificativa (quem viu o quê e por quê).",
+          "Mascaramento/PII por padrão."
+        ],
+        stats: [
+          { type:"bar", value:93, unit:"%", label:"Soberania (dados/execução) entra na estratégia", source:`${SOURCES.ibm} (Key takeaways, p.3)` }
+        ]
+      },
+      {
+        id: "t20",
+        category: "Dados & Contexto",
+        title: "Memória e estado: agentes precisam ‘lembrar’ sem vazar",
+        why: "Sem memória, o agente repete perguntas; com memória mal feita, você vaza dados.",
+        do: [
+          "Memória de curto prazo (sessão) vs longo prazo (perfil/conta).",
+          "Memória auditável (decisões e evidências).",
+          "Política de retenção e deleção."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Colaboração com agentes (funcionários)", source:`${SOURCES.ibm} (Trend 2, p.13)`,
+            values:[{name:"Trabalhariam com agente", value:63},{name:"Confortáveis em ser geridos por agente", value:48}] }
+        ]
+      },
+
+      // ---------------------------
+      // Stack Agentic / Arquitetura Técnica
+      // ---------------------------
+      {
+        id: "t21",
+        category: "Arquitetura Técnica (Agentic)",
+        title: "Orquestração de agentes vira camada do stack",
+        why: "Em 2026, a empresa não ‘tem um bot’. Ela opera uma rede de agentes por workflow.",
+        do: [
+          "Orquestrador: roteamento, políticas, autonomia, approvals.",
+          "Ferramentas: conectores com CRM/ERP/e-mail/WhatsApp.",
+          "Observabilidade: logs, métricas, custo, qualidade."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Adoção de agentes com ação independente", source:`${SOURCES.ibm} (Trend 1, p.10)`,
+            values:[{name:"2025", value:25},{name:"Fim 2026 (esperado)", value:70}] }
+        ]
+      },
+      {
+        id: "t22",
+        category: "Arquitetura Técnica (Agentic)",
+        title: "Autonomia é um slider (não um botão)",
+        why: "Ação irreversível sem política vira passivo financeiro e reputacional.",
+        do: [
+          "Política por ação (ler/escrever/pagar).",
+          "Limite por valor, cliente, horário, criticidade.",
+          "Aprovação humana só onde o risco justifica."
+        ],
+        stats: [
+          { type:"bar", value:77, unit:"%", label:"CDOs: confortáveis em depender dos resultados gerados por agentes", source:`${SOURCES.ibm} (Trend 1, p.10)` }
+        ]
+      },
+      {
+        id: "t23",
+        category: "Arquitetura Técnica (Agentic)",
+        title: "Model routing (multi-model por padrão)",
+        why: "Você precisa escolher modelo por risco/custo/latência — e ter fallback automático.",
+        do: [
+          "Gateway de IA: roteamento + cache + fallback.",
+          "Separar tarefas baratas de decisões críticas.",
+          "Contabilizar custo por decisão (COGS)."
+        ],
+        stats: [
+          { type:"bar", value:40, unit:"%", label:"Agentic AI: iniciativas com sucesso em 2025 (métrica objetiva)", source:`${SOURCES.ibm} (Trend 1, p.10)` }
+        ]
+      },
+      {
+        id: "t24",
+        category: "Arquitetura Técnica (Agentic)",
+        title: "Gerar + checar (verificação é parte do produto)",
+        why: "A empresa escala confiança quando ‘gerar’ vem com ‘verificar’ antes de agir.",
+        do: [
+          "Pipeline: gerar → validar → citar → agir.",
+          "Regras: consistência, políticas, fontes, limites.",
+          "Amostragem + revisão contínua para alto risco."
+        ],
+        stats: [
+          { type:"bar", value:56, unit:"%", label:"Consumidores aceitam falhas se forem ‘in the loop’", source:`${SOURCES.ibm} (Trend 3, p.15)` }
+        ]
+      },
+      {
+        id: "t25",
+        category: "Arquitetura Técnica (Agentic)",
+        title: "LLMOps de verdade: evals contínuos + canary + drift",
+        why: "Sem avaliação contínua, você não sabe se o sistema melhorou ou piorou.",
+        do: [
+          "Evals automatizados (regressão) por workflow.",
+          "Canary deploy: teste em pequena fatia antes de escalar.",
+          "Monitorar drift de dados e de comportamento."
+        ],
+        stats: [
+          { type:"bar", value:40, unit:"%", label:"Apenas ~40% das iniciativas agentic foram bem-sucedidas em 2025", source:`${SOURCES.ibm} (Trend 1, p.10)` }
+        ]
+      },
+      {
+        id: "t26",
+        category: "Arquitetura Técnica (Agentic)",
+        title: "Simulação & dados sintéticos para testar exceções",
+        why: "Você precisa testar crise, fraude, picos e casos raros antes do mundo real.",
+        do: [
+          "Simular cenários com dados sintéticos controlados.",
+          "Stress test de políticas e ferramentas.",
+          "Treinar exceções (quando humano entra)."
+        ],
+        stats: [
+          { type:"bar", value:69, unit:"%", label:"Executivos: precisam desenvolver simulação/modelagem com agentic AI", source:`${SOURCES.ibm} (Trend 1, p.9–10)` }
+        ]
+      },
+
+      // ---------------------------
+      // Automação, Multimodal, Interfaces
+      // ---------------------------
+      {
+        id: "t27",
+        category: "Automação & Multimodal",
+        title: "Automação potencial é gigante (mas não é ‘demissão automática’)",
+        why: "O impacto é no conteúdo do trabalho e nos skills — não só no headcount.",
+        do: [
+          "Mapeie horas por atividade (cognitivo vs físico).",
+          "Redesenhe workflow (não apenas automatize um passo).",
+          "Planeje transição de skills e papéis."
+        ],
+        stats: [
+          { type:"donut", value:57, unit:"%", label:"Potencial técnico: horas de trabalho automatizáveis (EUA)", source:`${SOURCES.mgi} (At a glance, p.3)` }
+        ]
+      },
+      {
+        id: "t28",
+        category: "Automação & Multimodal",
+        title: "Document AI: backoffice vira combustível de decisão",
+        why: "A maior parte da empresa ainda é PDF, tabela, contrato, print e e-mail.",
+        do: [
+          "Extrair dados estruturados de documentos (com validação).",
+          "Indexar contratos, tickets e histórico com permissão.",
+          "Gerar evidências e auditoria automaticamente."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Automação: trabalho não físico vs físico", source:`${SOURCES.mgi} (Exhibit 1, p.12)`,
+            values:[{name:"Horas não físicas", value:65},{name:"Horas com parte física", value:35}] }
+        ]
+      },
+      {
+        id: "t29",
+        category: "Automação & Multimodal",
+        title: "Voz como interface operacional (onde ninguém digita bem)",
+        why: "Voz acelera adoção e padroniza input em campo, atendimento, vendas e operações.",
+        do: [
+          "Comece onde há baixa digitação (campo/loja/call center).",
+          "Padronize vocabulário e intents.",
+          "Audite transcrição + decisão (para evitar erro silencioso)."
+        ],
+        stats: [
+          { type:"bars", unit:"M", label:"‘AI fluency’ virou requisito em grande escala", source:`${SOURCES.mgi} (Exhibit 7, p.25)`,
+            values:[{name:"2023", value:1.0},{name:"2025", value:7.0}] }
+        ]
+      },
+
+      // ---------------------------
+      // Economia & Eficiência Técnica
+      // ---------------------------
+      {
+        id: "t30",
+        category: "Economia & Eficiência",
+        title: "IA tem COGS: custo por decisão vira disciplina",
+        why: "Sem engenharia de custo (cache/roteamento), IA vira margem negativa em escala.",
+        do: [
+          "Meça custo por decisão e por workflow.",
+          "Aplique cache, quantização, distilação e roteamento.",
+          "Use modelos menores onde dá (e maiores onde precisa)."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Investimento vs retorno mensurável", source:`${SOURCES.mgi} (Reimagining workflows, p.33)`,
+            values:[{name:"Investiram em IA", value:90},{name:"Ganhos mensuráveis", value:39}] }
+        ]
+      },
+      {
+        id: "t31",
+        category: "Economia & Eficiência",
+        title: "O prêmio é grande (para quem redesenha workflows)",
+        why: "O upside existe — mas exige mudança operacional real.",
+        do: [
+          "Escolha workflows com dados desestruturados (alto ganho).",
+          "Prepare pessoas, métricas e cultura para trabalhar com agentes.",
+          "Balanceie ganho com responsabilidade, segurança e confiança."
+        ],
+        stats: [
+          { type:"bars", unit:"T", label:"Potencial econômico (horizonte)", source:`${SOURCES.mgi} (Midpoint scenario 2030, p.4–5)`,
+            values:[{name:"US$ tri/ano (2030)", value:2.9},{name:"(referência visual)", value:3.0}] }
+        ]
+      },
+
+      // ---------------------------
+      // Integração, Workflow e Operação
+      // ---------------------------
+      {
+        id: "t32",
+        category: "Operação & Integração",
+        title: "Integração profunda (plugin não muda negócio)",
+        why: "Sem integração em CRM/ERP/Financeiro, IA vira ‘chat bonito’ sem impacto.",
+        do: [
+          "Mapeie sistemas do workflow (fonte → decisão → execução).",
+          "Crie conectores com permissão e logs.",
+          "Padronize eventos e ações (event-driven)."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Por que ‘pilotos’ não viram ROI", source:`${SOURCES.mgi} (Reimagining workflows, p.33)`,
+            values:[{name:"Investimento em IA", value:90},{name:"ROI mensurável", value:39}] }
+        ]
+      },
+      {
+        id: "t33",
+        category: "Operação & Integração",
+        title: "Human-in-the-loop 2.0 (humano para exceção)",
+        why: "Humano não revisa tudo. Humano entra quando risco e irreversibilidade justificam.",
+        do: [
+          "Defina thresholds e amostragem por risco.",
+          "Crie fila de exceções e feedback estruturado.",
+          "Treine humano para auditar e orientar — não refazer."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Abertura a trabalhar com agentes", source:`${SOURCES.ibm} (Trend 2, p.13)`,
+            values:[{name:"Colaborariam com um agente", value:63},{name:"Confortáveis em ser geridos por um agente", value:48}] }
+        ]
+      },
+
+      // ---------------------------
+      // Ecossistemas & Horizonte
+      // ---------------------------
+      {
+        id: "t34",
+        category: "Ecossistemas & Horizonte",
+        title: "Ecossistemas viram multiplicador (parcerias + dados)",
+        why: "Velocidade e resiliência aumentam quando você não opera sozinho.",
+        do: [
+          "Parcerias para distribuição e capacidade (não só tecnologia).",
+          "Contratos e governança para dados compartilhados.",
+          "Interoperabilidade: APIs, identidade, auditoria."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Ecossistemas (acordo de executivos)", source:`${SOURCES.ibm} (Figura 7, p.22)`,
+            values:[
+              {name:"Parceiros aceleram adoção de novas tecnologias", value:79},
+              {name:"Qualidade dos dados do ecossistema melhora resultados", value:89},
+              {name:"Dados do ecossistema melhoram capacidades de IA", value:77}
+            ] }
+        ]
+      },
+      {
+        id: "t35",
+        category: "Ecossistemas & Horizonte",
+        title: "Quantum: prepare sem hype (mas prepare)",
+        why: "O ponto aqui é estratégia de ecossistema e prontidão — não aposta cega.",
+        do: [
+          "Mapeie riscos (segurança/cripto) e oportunidades por setor.",
+          "Crie radar (trimestral) com parceiros e fornecedores.",
+          "Foque em prontidão organizacional e portabilidade."
+        ],
+        stats: [
+          { type:"bars", unit:"x", label:"Prontidão quântica e ecossistemas", source:`${SOURCES.ibm} (Key takeaways, p.3)`,
+            values:[{name:"Quantum-ready: probabilidade de múltiplos ecossistemas", value:3.0},{name:"Least-ready (referência visual)", value:1.0}] }
+        ]
+      },
+      {
+        id: "t36",
+        category: "Ecossistemas & Horizonte",
+        title: "Robótica/IA física: quando seu negócio é mundo real",
+        why: "Se sua operação é física, a automação inclui sensores, visão e execução — não só software.",
+        do: [
+          "Comece por inspeção, logística, picking, manutenção, campo.",
+          "Integre IA com telemetria e segurança operacional.",
+          "Meça ganho por workflow físico (tempo, erro, custo)."
+        ],
+        stats: [
+          { type:"bars", unit:"%", label:"Trabalho físico vs não físico (visão macro)", source:`${SOURCES.mgi} (Exhibit 1, p.12)`,
+            values:[{name:"Requer capacidades físicas", value:35},{name:"Não físicas", value:65}] }
+        ]
+      }
+    ];
+
+    // ===============================
+    // Render helpers
+    // ===============================
+    function barViz(value, unit, label){
+      const p = Math.max(0, Math.min(100, value));
+      return `
+        <div class="kpi">
+          <div class="value">${fmt(value)}${unit || ""}</div>
+          <div class="label">${label || ""}</div>
+        </div>
+        <div class="meter" style="--p:${p}">
+          <span></span>
+        </div>
+      `;
+    }
+
+    function barsViz(values, unit, label){
+      const nums = values.map(v => v.value);
+      const max = Math.max(...nums, 1);
+      const rows = values.map(v => {
+        const p = Math.round((v.value / max) * 100);
+        return `
+          <div class="barRow">
+            <div class="name" title="${v.name}">${v.name}</div>
+            <div class="meter" style="--p:${p}"><span></span></div>
+            <div class="num">${fmt(v.value)}${unit || ""}</div>
+          </div>
+        `;
+      }).join("");
+      return `
+        <div class="kpi">
+          <div class="value">${values.length} dados</div>
+          <div class="label">${label || ""}</div>
+        </div>
+        <div class="bars">${rows}</div>
+      `;
+    }
+
+    function donutViz(value, unit, label){
+      const p = Math.max(0, Math.min(100, value));
+      return `
+        <div class="kpi">
+          <div class="value">${fmt(value)}${unit || ""}</div>
+          <div class="label">${label || ""}</div>
+        </div>
+        <div class="donutWrap">
+          <div class="donut" style="--p:${p}"></div>
+          <div class="donutLabel">
+            <div><strong>Leitura rápida:</strong> ${fmt(value)}${unit || ""}</div>
+            <div class="small">Donut representa proporção em 0–100.</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStat(stat){
+      if(stat.type === "bar") return barViz(stat.value, stat.unit, stat.label);
+      if(stat.type === "bars") return barsViz(stat.values, stat.unit, stat.label);
+      if(stat.type === "donut") return donutViz(stat.value, stat.unit, stat.label);
+      return `<div class="small">Sem dados configurados.</div>`;
+    }
+
+    function emojiForCategory(cat){
+      const c = (cat || "").toLowerCase();
+      if(c.includes("fundamentos")) return "🧱";
+      if(c.includes("pessoas")) return "👥";
+      if(c.includes("confiança")) return "🛡️";
+      if(c.includes("resili")) return "🧭";
+      if(c.includes("dados")) return "🧠";
+      if(c.includes("arquitetura")) return "🧩";
+      if(c.includes("automação")) return "🤖";
+      if(c.includes("economia")) return "💸";
+      if(c.includes("operação")) return "🔌";
+      if(c.includes("ecoss")) return "🌐";
+      return "✨";
+    }
+
+    function enrichForTopic(t){
+      const c = (t.category || "").toLowerCase();
+      const title = (t.title || "").toLowerCase();
+
+      const base = { contexto: [], tensoes: [], padroes: [] };
+      base.contexto.push("A migração de ‘chat’ para execução aumenta o valor — e também o raio de impacto de falhas.");
+      base.contexto.push("Os números do tópico funcionam como sinais: pressão por velocidade, adoção, confiança e lacunas entre investimento e resultado.");
+
+      base.tensoes.push("Velocidade vs controle: ciclos mais curtos elevam a exigência de limites, rastreabilidade e reversibilidade.");
+      base.tensoes.push("Automação vs confiança: quanto mais ‘automático’ parece, mais a cobrança migra para accountability.");
+
+      base.padroes.push("A diferença entre piloto e impacto costuma aparecer no workflow (integração) e na capacidade de medir custo/qualidade/latência.");
+      base.padroes.push("Em produção, qualidade inclui trajetória do agente, chamadas de ferramentas, recuperação de contexto e comportamento sob exceções.");
+
+      if(c.includes("pessoas")){
+        base.contexto.unshift("Fluência em IA vira skill-base do trabalho e impacta a distribuição de tarefas e responsabilidades.");
+        base.tensoes.unshift("Aumento de capacidade vs ansiedade: quando o papel humano muda rápido, cresce a necessidade de clareza de função e critérios.");
+        base.padroes.unshift("O padrão observado é ‘parceria de skills’: sistemas fazem síntese/execução repetível; humanos ficam com julgamento, exceção e relação.");
+      }
+      if(c.includes("confiança")){
+        base.contexto.unshift("A cobrança deixa de ser ‘a IA é boa?’ e vira ‘a IA é responsável e previsível?’");
+        base.tensoes.unshift("Personalização vs privacidade: mais contexto amplia valor, mas também amplia risco de surpresa e contestação.");
+        base.padroes.unshift("Explicação e rastreio passam a fazer parte da experiência, não um apêndice operacional.");
+      }
+      if(c.includes("resili")){
+        base.contexto.unshift("O local de execução (nuvem/edge/on-device) vira variável estratégica: latência, continuidade e restrições.");
+        base.tensoes.unshift("Portabilidade vs performance: otimizar demais para um stack aumenta lock-in.");
+        base.padroes.unshift("Arquiteturas desacopladas (dados, orquestração, modelos) aparecem como resposta recorrente a risco operacional.");
+      }
+      if(c.includes("arquitetura")){
+        base.contexto.unshift("A camada agentic se consolida: orquestração, ferramentas, políticas e telemetria.");
+        base.tensoes.unshift("Generalista vs especialista: modelos menores ganham espaço quando tarefa é estreita e latência/custo importam.");
+        base.padroes.unshift("Avaliação contínua e verificação surgem repetidamente como condição de escala em cenários críticos.");
+        base.padroes.unshift("Em produção, medições tendem a separar: qualidade do resultado final vs qualidade do processo (trajetória/ações/ferramentas).");
+      }
+      if(c.includes("economia")){
+        base.contexto.unshift("Em escala, custo vira parte do produto: cada decisão carrega COGS (tokens, chamadas de ferramenta e tempo).");
+        base.tensoes.unshift("Qualidade vs custo: o ganho marginal de modelos maiores nem sempre compensa em tarefas rotineiras.");
+        base.padroes.unshift("Roteamento e cache aparecem como mecanismos estruturais (não otimização tardia).");
+        base.padroes.unshift("SLMs e modelos especializados aparecem quando o objetivo é reduzir latência e custo mantendo consistência em tarefas estreitas.");
+      }
+      if(c.includes("dados")){
+        base.contexto.unshift("Contexto confiável vira matéria-prima: sem ele, respostas oscilam; com ele, decisões ficam consistentes e auditáveis.");
+        base.tensoes.unshift("Memória útil vs vazamento: lembrar demais aumenta risco; lembrar de menos reduz confiança e eleva repetição.");
+        base.padroes.unshift("A qualidade do retrieval (permissão, ranking, recorte) domina o resultado em muitos workflows.");
+        base.padroes.unshift("Em documentos e processos regulados, ‘evidência’ (o que sustentou a resposta) vira parte do valor entregue.");
+      }
+      if(c.includes("automação")){
+        base.padroes.unshift("Multimodalidade (documento/voz/imagem) aumenta adoção, mas amplia a superfície de erro silencioso e exige mais checagem.");
+      }
+      if(c.includes("operação")){
+        base.padroes.unshift("Casos em serviços financeiros destacam agentes como orquestradores de etapas (planejar/agir/adaptar) além do chat.");
+      }
+
+      if(title.includes("tempo real")) base.padroes.unshift("‘Tempo real’ aparece como encurtamento de ciclos de decisão em processos, não apenas dashboards.");
+      if(title.includes("latência")) base.padroes.unshift("Distribuições (p50/p95) expõem gargalos em contexto, validação e tool calls.");
+      if(title.includes("rag")) base.padroes.unshift("RAG evolui para engenharia de contexto: estrutura, permissão e evidência.");
+      if(title.includes("memória")) base.tensoes.unshift("Memória ‘útil’ difere de histórico bruto: o que importa é estado acionável e auditável.");
+
+      return base;
+    }
+
+    function topicHTML(t, idx){
+      const statsHTML = t.stats.map(s => `<div class="box">${renderStat(s)}</div>`).join("");
+      const emoji = emojiForCategory(t.category);
+      const extra = enrichForTopic(t);
+      return `
+        <details class="topic" data-title="${(t.title + " " + t.category).toLowerCase()}" data-aos="fade-up" data-aos-offset="120">
+          <summary>
+            <div class="sumLeft">
+              <div class="num">${String(idx+1).padStart(2,"0")}</div>
+              <div class="tTitle" title="${t.title}">${emoji} ${t.title}</div>
+            </div>
+            <div class="cat">${t.category}</div>
+          </summary>
+          <div class="topicBody">
+            <div class="miniGrid">
+              <div class="box">
+                <h3>Explicação</h3>
+                <p class="lead">${t.why}</p>
+                <h3 style="margin-top:12px">Contexto</h3>
+                <ul class="clean">${extra.contexto.map(x => `<li>${x}</li>`).join("")}</ul>
+                <h3 style="margin-top:12px">Tensões e trade-offs</h3>
+                <ul class="clean">${extra.tensoes.map(x => `<li>${x}</li>`).join("")}</ul>
+                <h3 style="margin-top:12px">Padrões recorrentes</h3>
+                <ul class="clean">${extra.padroes.map(x => `<li>${x}</li>`).join("")}</ul>
+              </div>
+              <div class="box">
+                <h3>Dados & gráfico</h3>
+                ${statsHTML}
+                <div class="small">
+                  Leitura: números e mini‑visualizações para entender magnitude e direção (subida/queda/gap).
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      `;
+    }
+
+    function buildDashboard(){
+      // 6 KPIs “anchoring” da narrativa
+      const cards = [
+        { title:"Tempo real", value:"90%", label:"Executivos: perdem vantagem sem operar em tempo real", p:90 },
+        { title:"Agentes independentes", value:"25% → 70%", label:"Ação independente (2025 → fim 2026)", p:70 },
+        { title:"Sucesso agentic (2025)", value:"~40%", label:"Iniciativas bem-sucedidas por métrica objetiva", p:40 },
+        { title:"Confiança define produto", value:"95%", label:"Executivos: confiança em IA define sucesso", p:95 },
+        { title:"Soberania", value:"93%", label:"Executivos: soberania entra na estratégia 2026", p:93 },
+        { title:"Automação potencial", value:"57%", label:"Potencial técnico de horas automatizáveis", p:57 }
+      ];
+
+      const cross = [
+        {
+          title: "Funil (adoção → impacto)",
+          body: barsViz(
+            [
+              { name:"Investiram em IA", value:90 },
+              { name:"Ganhos mensuráveis", value:39 },
+              { name:"Sucesso agentic (2025)", value:40 }
+            ],
+            "%", "Quando o investimento vira impacto mensurável, o gargalo tende a aparecer no workflow e na mensuração."
+          )
+        },
+        {
+          title: "Velocidade & pressão de decisão",
+          body: barsViz(
+            [
+              { name:"Operar em tempo real (pressão)", value:90 },
+              { name:"Decisões rápidas (pressão)", value:95 }
+            ],
+            "%", "Dois sinais que se reforçam: mercados voláteis elevam a exigência de resposta e encurtam ciclos."
+          )
+        }
+      ];
+
+      const html = [
+        ...cards.map(c => `
+          <div class="card dash-card" data-aos="zoom-in" data-aos-offset="120">
+            <div class="kpi">
+              <div class="value">${c.value}</div>
+              <div class="label"><strong>${c.title}:</strong> ${c.label}</div>
+            </div>
+            <div class="meter" style="--p:${c.p}">
+              <span></span>
+            </div>
+          </div>
+        `),
+        ...cross.map(x => `
+          <div class="card dash-card" data-aos="zoom-in" data-aos-offset="120">
+            <h2 style="margin:0 0 8px 0; font-size: 14px;">✨ ${x.title}</h2>
+            ${x.body}
+          </div>
+        `)
+      ].join("");
+
+      document.getElementById("dashboard").innerHTML = html;
+    }
+
+    function setTheme(next){
+      const root = document.documentElement;
+      const theme = next || (localStorage.getItem("theme") || "light");
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+      const btn = document.getElementById("themeToggle");
+      if(btn){
+        btn.textContent = (theme === "dark") ? "☀️ Tema" : "🌙 Tema";
+      }
+    }
+
+    function openAndScrollToTopic(id){
+      const anchor = document.getElementById(id);
+      if(!anchor) return;
+      // O details vem logo depois do div âncora
+      const details = anchor.nextElementSibling && anchor.nextElementSibling.matches("details.topic") ? anchor.nextElementSibling : null;
+      if(details) details.open = true;
+      anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function mount(){
+      // Tema
+      setTheme();
+      const themeBtn = document.getElementById("themeToggle");
+      themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        setTheme(current === "dark" ? "light" : "dark");
+      });
+
+      buildDashboard();
+
+      // Render tópicos com âncoras
+      const topicsHTML = TOPICS.map((t, idx) => {
+        return `<div id="${t.id}" style="scroll-margin-top:90px"></div>` + topicHTML(t, idx);
+      }).join("");
+
+      document.getElementById("topics").innerHTML = topicsHTML;
+
+      // Search filter
+      const q = document.getElementById("q");
+      q.addEventListener("input", () => {
+        const term = q.value.trim().toLowerCase();
+        document.querySelectorAll("details.topic").forEach(d => {
+          const hay = d.getAttribute("data-title") || "";
+          d.style.display = (!term || hay.includes(term)) ? "" : "none";
+        });
+        // Recalcular AOS após filtro
+        if(window.AOS && window.AOS.refreshHard) window.AOS.refreshHard();
+      });
+
+      // Expand/Collapse
+      document.getElementById("expandAll").addEventListener("click", () => {
+        document.querySelectorAll("details.topic").forEach(d => d.open = true);
+      });
+      document.getElementById("collapseAll").addEventListener("click", () => {
+        document.querySelectorAll("details.topic").forEach(d => d.open = false);
+      });
+
+      // Botão "Topo"
+      const st = document.getElementById("scrollTop");
+      const onScroll = () => {
+        const show = window.scrollY > 600;
+        st.classList.toggle("show", show);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      st.querySelector("button").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // AOS
+      if(window.AOS){
+        window.AOS.init({ duration: 520, once: true, offset: 90, easing: "ease-out-cubic" });
+      }
+    }
+
+    mount();
+  </script>
+</body>
+</html>
+
+
