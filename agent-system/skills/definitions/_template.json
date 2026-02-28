@@ -1,0 +1,15 @@
+{
+  "id": "ALTERE_AQUI",
+  "name": "Nome da Habilidade",
+  "description": "Descricao do que a habilidade faz (em portugues)",
+  "examples": [
+    "Exemplo de frase que o usuario diria 1",
+    "Exemplo de frase que o usuario diria 2",
+    "Exemplo de frase que o usuario diria 3"
+  ],
+  "agent": "ID_DO_AGENTE",
+  "plugins": [],
+  "instructions": "Instrucoes detalhadas para o agente sobre como executar esta habilidade.",
+  "category": "Categoria",
+  "icon": "magnifying-glass"
+}

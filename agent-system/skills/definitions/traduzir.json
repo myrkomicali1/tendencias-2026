@@ -1,0 +1,15 @@
+{
+  "id": "traduzir",
+  "name": "Traduzir Texto",
+  "description": "Traduzir textos entre portugues e outros idiomas",
+  "examples": [
+    "Traduza esse texto para ingles",
+    "Traduza esse email do espanhol para portugues",
+    "Como se diz 'obrigado' em japones?"
+  ],
+  "agent": "content",
+  "plugins": ["translator"],
+  "instructions": "Traduza o texto mantendo o tom e o significado original. Se o idioma de destino nao for especificado, assuma ingles.",
+  "category": "Conteudo",
+  "icon": "globe"
+}

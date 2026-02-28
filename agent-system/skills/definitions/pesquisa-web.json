@@ -1,0 +1,15 @@
+{
+  "id": "pesquisa-web",
+  "name": "Pesquisa na Web",
+  "description": "Pesquisar informacoes na internet sobre qualquer assunto",
+  "examples": [
+    "Pesquise sobre inteligencia artificial em 2026",
+    "Busque as ultimas noticias sobre economia brasileira",
+    "Encontre artigos sobre sustentabilidade"
+  ],
+  "agent": "research",
+  "plugins": ["web-search"],
+  "instructions": "Use a ferramenta de pesquisa web para buscar informacoes relevantes. Compile os resultados em um resumo claro e organizado com links para as fontes.",
+  "category": "Pesquisa",
+  "icon": "magnifying-glass"
+}

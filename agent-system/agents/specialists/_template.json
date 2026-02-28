@@ -1,0 +1,11 @@
+{
+  "id": "ALTERE_AQUI",
+  "name": "Nome do Agente",
+  "description": "Descricao do que o agente faz (em portugues)",
+  "systemPrompt": "Voce e um agente especialista em [AREA]. [INSTRUCOES DETALHADAS DO COMPORTAMENTO].",
+  "model": "sonnet",
+  "maxTurns": 5,
+  "skills": [],
+  "plugins": [],
+  "allowedTools": []
+}

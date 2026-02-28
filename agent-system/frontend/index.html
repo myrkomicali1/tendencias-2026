@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistente IA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h2>Painel</h2>
+        <button id="close-sidebar" title="Fechar painel">&times;</button>
+      </div>
+
+      <section class="sidebar-section">
+        <h3>Agentes</h3>
+        <div id="agents-list" class="card-list"></div>
+      </section>
+
+      <section class="sidebar-section">
+        <h3>Habilidades</h3>
+        <div id="skills-list" class="card-list"></div>
+      </section>
+
+      <section class="sidebar-section">
+        <h3>Plugins</h3>
+        <div id="plugins-list" class="card-list"></div>
+      </section>
+    </aside>
+
+    <div id="main">
+      <header>
+        <button id="toggle-sidebar" title="Abrir painel">&#9776;</button>
+        <h1>Assistente IA</h1>
+        <span id="connection-status" class="status-dot disconnected" title="Desconectado"></span>
+      </header>
+
+      <main id="chat-container">
+        <div id="messages">
+          <div class="message assistant">
+            <div class="message-content">
+              <p>Ola! Sou seu assistente de IA. Como posso ajudar voce hoje?</p>
+              <p class="hint">Voce pode me pedir para pesquisar, escrever textos, analisar dados, gerar codigo e muito mais. Clique em &#9776; para ver todas as habilidades.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <div id="status-bar"></div>
+        <form id="chat-form">
+          <input type="text" id="user-input"
+                 placeholder="Digite sua mensagem..."
+                 autocomplete="off" autofocus>
+          <button type="submit" id="send-btn">Enviar</button>
+        </form>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/chat.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

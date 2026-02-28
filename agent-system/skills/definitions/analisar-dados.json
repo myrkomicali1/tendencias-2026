@@ -1,0 +1,15 @@
+{
+  "id": "analisar-dados",
+  "name": "Analisar Dados",
+  "description": "Analisar numeros, calcular estatisticas, gerar insights",
+  "examples": [
+    "Analise esses numeros de vendas: 100, 150, 200, 180, 250",
+    "Calcule a media e mediana desses valores",
+    "Me ajude a entender esses dados de crescimento"
+  ],
+  "agent": "data",
+  "plugins": ["calculator"],
+  "instructions": "Use a calculadora para computar estatisticas precisas. Apresente resultados com numeros formatados e interpretacoes claras em portugues.",
+  "category": "Dados",
+  "icon": "chart"
+}

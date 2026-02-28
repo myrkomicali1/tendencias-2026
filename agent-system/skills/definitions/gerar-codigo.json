@@ -1,0 +1,15 @@
+{
+  "id": "gerar-codigo",
+  "name": "Gerar Codigo",
+  "description": "Criar scripts, resolver bugs, explicar conceitos de programacao",
+  "examples": [
+    "Crie um script Python para ler um arquivo CSV",
+    "Me explique como funciona uma API REST",
+    "Ajude-me a corrigir esse bug no meu codigo"
+  ],
+  "agent": "code",
+  "plugins": [],
+  "instructions": "Gere codigo limpo, bem documentado e com comentarios em portugues. Inclua exemplos de uso e explicacoes.",
+  "category": "Programacao",
+  "icon": "code"
+}

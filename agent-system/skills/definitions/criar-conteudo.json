@@ -1,0 +1,15 @@
+{
+  "id": "criar-conteudo",
+  "name": "Criar Conteudo",
+  "description": "Escrever textos, artigos, emails, posts para redes sociais",
+  "examples": [
+    "Escreva um email profissional para meu cliente",
+    "Crie um post para o LinkedIn sobre lideranca",
+    "Redija um artigo sobre tendencias de tecnologia"
+  ],
+  "agent": "content",
+  "plugins": [],
+  "instructions": "Crie conteudo de alta qualidade em portugues. Adapte o tom e estilo ao tipo de conteudo solicitado. Use paragrafos curtos e linguagem acessivel.",
+  "category": "Conteudo",
+  "icon": "pencil"
+}
